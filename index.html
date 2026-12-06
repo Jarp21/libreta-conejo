@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Libreta del conejo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tierna y práctica, como una libreta de cuidados hecha con cariño
+   IDEA: una libreta de bolsillo con pestañas; dos conejitos (negro y blanco) viven en ella y caminan por la pantalla
+   PICTURE: escena grande de baldosa con un tapete enrollable y los dos conejos encima
+   COLOUR and TYPE: rosa algodón dominante, heno dorado de apoyo, tinta café oscuro; Baloo 2 + Nunito
+   LAYOUT: escena arriba, fila de pestañas, tarjetas en columnas que se apilan en móvil */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7f8,#1d1517);--paper:light-dark(#ffffff,#2a1f22);--ink:light-dark(#3b2a24,#f6e9e3);--soft:light-dark(#7a645b,#c9b2a8);
+--pink:light-dark(#f7c9d4,#6b3a48);--pinkd:light-dark(#e88ea5,#e88ea5);--hay:light-dark(#f4d58d,#7a6230);--line:light-dark(#f0dde1,#45343a);
+--tile:light-dark(#eef1f4,#2c2a31);--tileg:light-dark(#d9dee5,#3b3843);--rug:light-dark(#e88ea5,#b85f78);--ok:light-dark(#2f7a4f,#7fd1a0);--no:light-dark(#b23a3a,#ff9a9a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}h3{font-size:21px;margin-bottom:4px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--pink);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.top p{margin:4px 0 0;color:var(--ink);opacity:.85;max-width:60ch}
+.scene{margin-top:18px;border-radius:28px 28px 0 0;overflow:hidden;background:var(--tile);aspect-ratio:16/6;min-height:220px;position:relative}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;align-items:center;flex-wrap:wrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;background:var(--paper);border:2px solid var(--line);min-height:44px}
+nav a:hover,nav a:focus-visible{border-color:var(--pinkd);outline:none}
+#q{flex:1 1 200px;font:inherit;font-size:16px;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);color:var(--ink);min-height:44px}
+#q:focus{outline:none;border-color:var(--pinkd)}
+section{scroll-margin-top:80px}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:18px 20px;position:relative}
+.card p,.card ul{margin:6px 0 0}.card ul{padding-left:20px}
+.card .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--hay);margin-bottom:8px}
+.card.top3{border-color:var(--pinkd)}
+.tried{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);cursor:pointer;min-height:32px}
+.tried input{width:20px;height:20px;accent-color:var(--pinkd)}
+.hi{background:var(--hay);border-radius:22px;padding:18px 22px;margin-bottom:20px}
+.hi p{margin:4px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+ol.steps{margin:6px 0 0;padding-left:22px}ol.steps li{margin-bottom:4px}
+.yes b{color:var(--ok)}.no b{color:var(--no)}
+.price{white-space:nowrap;font-weight:700}
+.alt{background:var(--paper)}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:8px}.todo label{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 16px;cursor:pointer;min-height:44px}.todo input{width:22px;height:22px;flex:none;accent-color:var(--pinkd)}.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+.log{list-style:none;padding:0;margin:0}.log li{padding:10px 0;border-bottom:1px solid var(--line)}.log time{font-weight:700;white-space:nowrap;margin-right:10px}
+.empty{display:none;color:var(--soft);font-style:italic}
+a{color:var(--pinkd)}
+footer{font-size:14px;color:var(--soft)}
+/* conejitos que pasean */
+.pet{position:fixed;bottom:6px;left:0;width:84px;height:84px;z-index:20;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+.pet svg{width:100%;height:100%;overflow:visible;transition:transform .15s}
+
+.pet .bub{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.pet.talk .bub{opacity:1}
+@media(prefers-reduced-motion:reduce){.pet svg{transition:none}}
+@media(max-width:600px){.pet{width:64px;height:64px}.pet .bub{bottom:66px}.scene{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="bunB" viewBox="0 0 120 124">
+   <ellipse cx="60" cy="118" rx="36" ry="5" fill="#000" opacity=".13"/>
+   <g stroke="#6a585e" stroke-width="2.2">
+    <ellipse cx="44" cy="30" rx="10.5" ry="26" fill="#2e2629"/>
+    <ellipse cx="76" cy="30" rx="10.5" ry="26" fill="#2e2629"/>
+    <ellipse cx="60" cy="92" rx="33" ry="27" fill="#2e2629"/>
+    <ellipse cx="42" cy="114" rx="12" ry="6.5" fill="#2e2629"/>
+    <ellipse cx="78" cy="114" rx="12" ry="6.5" fill="#2e2629"/>
+    <ellipse cx="60" cy="62" rx="34" ry="29" fill="#2e2629"/>
+   </g>
+   <ellipse cx="44" cy="32" rx="5" ry="17" fill="#c98196"/>
+   <ellipse cx="76" cy="32" rx="5" ry="17" fill="#c98196"/>
+   <ellipse cx="60" cy="98" rx="18" ry="15" fill="#3a3135"/>
+   <ellipse cx="50" cy="104" rx="7.5" ry="5.5" fill="#3e3438"/>
+   <ellipse cx="70" cy="104" rx="7.5" ry="5.5" fill="#3e3438"/>
+   <ellipse cx="60" cy="42" rx="14" ry="5" fill="#fff" opacity=".10"/>
+   <ellipse cx="45" cy="63" rx="8.6" ry="9.6" fill="#55474c"/><ellipse cx="45" cy="63" rx="7" ry="8" fill="#0f0b0c"/>
+   <ellipse cx="75" cy="63" rx="8.6" ry="9.6" fill="#55474c"/><ellipse cx="75" cy="63" rx="7" ry="8" fill="#0f0b0c"/>
+   <circle cx="47.5" cy="60" r="2.8" fill="#fff"/><circle cx="77.5" cy="60" r="2.8" fill="#fff"/>
+   <circle cx="43" cy="66.5" r="1.3" fill="#fff"/><circle cx="73" cy="66.5" r="1.3" fill="#fff"/>
+   <ellipse cx="36" cy="74" rx="6.5" ry="4" fill="#ff8fab" opacity=".55"/>
+   <ellipse cx="84" cy="74" rx="6.5" ry="4" fill="#ff8fab" opacity=".55"/>
+   <path d="M56.5 70.5 h7 l-3.5 4z" fill="#f2849e" stroke="#f2849e" stroke-width="1.5" stroke-linejoin="round"/>
+   <path d="M60 74.5 v2.5 M60 77 q-3 3 -6 0.5 M60 77 q3 3 6 0.5" fill="none" stroke="#8a7a80" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bunW" viewBox="0 0 120 124">
+   <ellipse cx="60" cy="118" rx="36" ry="5" fill="#000" opacity=".13"/>
+   <g stroke="#3b2a24" stroke-width="2.2">
+    <ellipse cx="44" cy="30" rx="10.5" ry="26" fill="#fffdfa"/>
+    <ellipse cx="76" cy="30" rx="10.5" ry="26" fill="#fffdfa"/>
+    <ellipse cx="60" cy="92" rx="33" ry="27" fill="#fffdfa"/>
+    <ellipse cx="42" cy="114" rx="12" ry="6.5" fill="#fffdfa"/>
+    <ellipse cx="78" cy="114" rx="12" ry="6.5" fill="#fffdfa"/>
+    <ellipse cx="60" cy="62" rx="34" ry="29" fill="#fffdfa"/>
+   </g>
+   <ellipse cx="44" cy="32" rx="5" ry="17" fill="#f6b8c8"/>
+   <ellipse cx="76" cy="32" rx="5" ry="17" fill="#f6b8c8"/>
+   <ellipse cx="60" cy="98" rx="18" ry="15" fill="#f7f0ed"/>
+   <ellipse cx="50" cy="104" rx="7.5" ry="5.5" fill="#f1e8e4"/>
+   <ellipse cx="70" cy="104" rx="7.5" ry="5.5" fill="#f1e8e4"/>
+   <ellipse cx="60" cy="42" rx="14" ry="5" fill="#fff" opacity=".10"/>
+   <ellipse cx="45" cy="63" rx="7" ry="8" fill="#2a1d20"/>
+   <ellipse cx="75" cy="63" rx="7" ry="8" fill="#2a1d20"/>
+   <circle cx="47.5" cy="60" r="2.8" fill="#fff"/><circle cx="77.5" cy="60" r="2.8" fill="#fff"/>
+   <circle cx="43" cy="66.5" r="1.3" fill="#fff"/><circle cx="73" cy="66.5" r="1.3" fill="#fff"/>
+   <ellipse cx="36" cy="74" rx="6.5" ry="4" fill="#ff8fab" opacity=".55"/>
+   <ellipse cx="84" cy="74" rx="6.5" ry="4" fill="#ff8fab" opacity=".55"/>
+   <path d="M56.5 70.5 h7 l-3.5 4z" fill="#f2849e" stroke="#f2849e" stroke-width="1.5" stroke-linejoin="round"/>
+   <path d="M60 74.5 v2.5 M60 77 q-3 3 -6 0.5 M60 77 q3 3 6 0.5" fill="none" stroke="#3b2a24" stroke-width="1.6" stroke-linecap="round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="band">
+ <div class="wrap top">
+  <h1>La libreta del conejo</h1>
+  <p>Todo lo importante sobre nuestro conejito, guardado en un solo lugar para que no se pierda entre conversaciones. Se va llenando cada vez que haya algo nuevo que recordar.</p>
+ </div>
+ <div class="wrap">
+  <div class="scene" aria-label="Dos conejos, uno negro y uno blanco, sobre un tapete encima de un piso de baldosa">
+   <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+    <defs><pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" style="fill:var(--tile)"/><path d="M80 0H0V80" fill="none" style="stroke:var(--tileg)" stroke-width="3"/></pattern></defs>
+    <rect width="800" height="300" fill="url(#tiles)"/>
+    <ellipse cx="400" cy="250" rx="300" ry="44" fill="#000" opacity=".08"/>
+    <rect x="130" y="200" width="540" height="64" rx="26" style="fill:var(--rug)"/>
+    <rect x="150" y="212" width="500" height="40" rx="18" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="10 8"/>
+    <circle cx="676" cy="232" r="34" style="fill:var(--pinkd)"/><circle cx="676" cy="232" r="22" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><circle cx="676" cy="232" r="10" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+    <use href="#bunB" x="268" y="88" width="150" height="155"/>
+    <use href="#bunW" x="398" y="110" width="128" height="132"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a href="#juegos">Juegos</a><a href="#tapete">Suelo y tapete</a><a href="#patas">Patas</a><a href="#pendientes">Por hacer</a><a href="#notas">Notas</a>
+ <input id="q" type="search" placeholder="Buscar en la libreta…" aria-label="Buscar en la libreta">
+</div></nav>
+
+<main>
+<section id="juegos" class="band"><div class="wrap">
+ <h2>Juegos</h2>
+ <p class="lead">En la naturaleza los conejos corren, saltan, excavan, exploran y se esconden. Los mejores juegos imitan eso. Marca los que ya probaron.</p>
+ <div class="hi"><h3>Mejor hora para jugar</h3><p>Al <b>amanecer y al atardecer</b>, que es cuando los conejos están más activos.</p></div>
+ <div class="grid" id="gJuegos"></div>
+ <div class="two">
+  <div class="card top3"><span class="tag">Cómo jugar tú con él</span><h3>A su nivel, sin levantarlo</h3>
+   <ul><li>Siéntate o acuéstate en el piso y deja que él se acerque.</li><li>Son presas: lo que más los asusta es que los levanten.</li><li>Ofrécele premios con la mano y déjalo trepar sobre ti.</li><li>Acarícialo en la frente cuando se acerque.</li><li>Con paciencia aprende trucos, como venir al llamado o girar a cambio de un premio.</li></ul></div>
+  <div class="card"><span class="tag">Señal de felicidad</span><h3>El binky</h3><p>Si salta y gira en el aire, está feliz. Haz clic en los conejitos de abajo para ver uno.</p></div>
+ </div>
+ <p class="empty" id="e1">Nada coincide con la búsqueda en esta sección.</p>
+</div></section>
+
+<section id="tapete" class="band alt"><div class="wrap">
+ <h2>Suelo y tapete</h2>
+ <p class="lead">La casa tiene baldosa y el conejo se resbala, pero en casa prefieren no tener tapetes fijos. La solución: un <b>tapete de juego que se saca solo al jugar y se guarda después</b>. Así el piso queda igual el resto del día.</p>
+ <div class="hi"><h3>La rutina en 4 pasos</h3><ol class="steps"><li>Antes de soltarlo, extiende el tapete en su zona de juego.</li><li>Juega con él encima (ahí puede correr y hacer binkies sin resbalar).</li><li>Al terminar, sacúdelo afuera o pásale la aspiradora.</li><li>Enróllalo o dóblalo y guárdalo en una canasta, debajo de la cama o detrás de un mueble.</li></ol></div>
+ <h3 style="margin-top:8px">Opciones para comprar o usar</h3>
+ <div class="grid" id="gTapete" style="margin-top:12px"></div>
+ <div class="two">
+  <div class="card top3"><span class="tag">Hazlo tú mismo</span><h3>Tapete casero enrollable</h3>
+   <p>Cuesta casi nada y se guarda en un cajón.</p>
+   <ol class="steps"><li>Base: un tapete de yoga viejo o una malla antideslizante para tapetes (la venden en ferreterías y en Homecenter).</li><li>Encima: una cobija polar o de lana vieja, doblada a la medida de la base.</li><li>Une las dos con unas puntadas en las esquinas, o déjalas sueltas si prefieres lavar la cobija aparte.</li><li>Que no tenga hilos sueltos, flecos ni botones que pueda morder.</li><li>Enróllalo con la cobija hacia adentro para guardarlo limpio.</li></ol></div>
+  <div class="card"><span class="tag">Para que no se note</span><h3>Discreto y bonito</h3>
+   <ul><li>Elige un color que combine con la casa (gris, beige o del tono de los muebles).</li><li>Un tapete de baño o de fique bonito no parece "cosa del conejo".</li><li>Una canasta tejida sirve para guardarlo enrollado a la vista sin que se vea desordenado.</li><li>No hace falta cubrir toda la casa: basta con su rincón o tu cuarto.</li></ul></div>
+ </div>
+ <div class="two">
+  <div class="card no"><span class="tag">En las patas, no</span><h3>Nada de cinta, zapatos ni medias</h3>
+   <p><b>No</b> existe cinta, zapato ni media segura para conejos. Arrancan el pelo, guardan humedad (llagas), aprietan el tobillo y se los muerden, con riesgo de tragar hilos o adhesivo. Siempre es mejor cambiar el suelo que las patas.</p></div>
+  <div class="card"><span class="tag">Cuidado al jugar</span><h3>Si lo muerde</h3><p>Ningún tapete es a prueba de mordiscos. Si ves que arranca pedazos de espuma o hilos, quítalo y cámbialo por otro material: tragar espuma o tela puede tapar su intestino.</p></div>
+ </div>
+ <p class="empty" id="e2">Nada coincide con la búsqueda en esta sección.</p>
+</div></section>
+
+<section id="patas" class="band"><div class="wrap">
+ <h2>Cuidado de las patas</h2>
+ <p class="lead">Unas patas bien cuidadas resbalan menos en baldosa.</p>
+ <div class="grid" id="gPatas"></div>
+ <p class="empty" id="e3">Nada coincide con la búsqueda en esta sección.</p>
+</div></section>
+
+<section id="pendientes" class="band alt"><div class="wrap">
+ <h2>Por hacer</h2>
+ <p class="lead">Lo que vamos a hacerle o conseguirle al conejo. Marca lo que ya esté hecho.</p>
+ <ul class="todo" id="todo"></ul>
+</div></section>
+
+<section id="notas" class="band"><div class="wrap">
+ <h2>Notas e historial</h2>
+ <p class="lead">Cada cosa nueva que se guarde en la libreta queda anotada aquí con su fecha.</p>
+ <ul class="log" id="log"></ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">Libreta personal. La información es orientativa: ante heridas, cojera o llagas en las patas, consulta a un veterinario de exóticos.</div></footer>
+
+<div class="pet" id="p1" role="button" tabindex="0" aria-label="Conejito negro: haz clic para que salte"><div class="bub"></div><svg viewBox="0 0 120 124"><use href="#bunB"/></svg></div>
+<div class="pet" id="p2" role="button" tabindex="0" aria-label="Conejito blanco: haz clic para que salte"><div class="bub"></div><svg viewBox="0 0 120 124"><use href="#bunW"/></svg></div>
+
+<script>
+{
+// ====== CONTENIDO (agregar aquí lo nuevo) ======
+const juegos=[
+ {t:"Binkies y carreras",g:"Correr",d:"Dale un espacio amplio y seguro (sobre su tapete). Si salta girando en el aire, está feliz."},
+ {t:"Caja para excavar",g:"Excavar",d:"Una caja con papel triturado, heno o toallas viejas para que escarbe a gusto."},
+ {t:"Túneles y escondites",g:"Esconderse",d:"Tubos de cartón o cajas con dos agujeros. Les encanta tener su propia madriguera."},
+ {t:"Buscar comida",g:"Explorar",d:"Esconde hierbas o pedacitos de pellet entre el heno, dentro de rollos de papel higiénico rellenos o en una alfombra olfativa."},
+ {t:"Tirar y lanzar",g:"Jugar",d:"Juguetes de madera sin tratar, aros de plástico duro o llaves de bebé. A muchos les encanta tirarlos."},
+ {t:"Masticar",g:"Masticar",d:"Ramas de manzano o sauce y cartón sin tinta. Además le ayuda a desgastar los dientes."}
+];
+const tapetes=[
+ {t:"Cobija polar o de lana",g:"La más fácil",d:"Probablemente ya hay una en casa. Doblada en el piso no resbala tanto, es suave y va a la lavadora. Ideal para empezar hoy mismo.",s:"Gratis si ya la tienen"},
+ {t:"Tapete de yoga",g:"Se enrolla",d:"Antideslizante por ambos lados, se limpia con un trapo húmedo y se guarda enrollado. Ponle una cobija encima si empieza a mordisquearlo.",s:"Tiendas deportivas o de cadena"},
+ {t:"Tapete de baño de algodón",g:"Discreto",d:"Con base antideslizante y pelo corto. Se ve normal en cualquier casa y va a la lavadora. Puedes usar dos o tres como camino entre comida, arenero y escondite.",s:"Supermercados y almacenes de hogar"},
+ {t:"Tapete de fique o yute",g:"Natural",d:"Fibra natural colombiana. Si muerde un poco es menos peligroso que el plástico, y se ve decorativo. Es delgado, así que acolcha poco: mejor para caminar que para dormir.",s:"Artesanías y almacenes de hogar"},
+ {t:"Tapete rompecabezas (EVA)",g:"Con cuidado",d:"Acolchado y fácil de armar y guardar por piezas. Pero es espuma: si lo muerde, tápalo con una cobija o cámbialo. Homecenter tiene uno de 4 piezas de 60×60 cm.",s:"Homecenter, 4 piezas: $69.900"}
+];
+const patas=[
+ {t:"Uñas cortas",g:"Cada 4 a 8 semanas",d:"Las uñas largas resbalan más en baldosa y pueden doblarle los dedos. Córtalas solo la punta blanca, sin llegar a la parte rosada (en uñas oscuras, con una linterna detrás se ve la vena). Si no te animas, un veterinario lo hace rápido."},
+ {t:"No cortar el pelo de las plantas",g:"Su zapato natural",d:"Los conejos no tienen almohadillas: ese pelo denso es lo que los protege y les da agarre. Nunca se rasura."},
+ {t:"Revisar los talones",g:"Una vez al mes",d:"Mira la parte de abajo de las patas traseras. Si ves zonas sin pelo, rojas, con costra o hinchadas, puede ser pododermatitis (llagas): ve al veterinario."},
+ {t:"Peso sano",g:"Menos presión",d:"Un conejo con sobrepeso carga más en los talones y se lastima más fácil. Heno ilimitado y pocos premios ayudan."},
+ {t:"Superficie suave para descansar",g:"Donde duerme",d:"Aunque el tapete de juego se guarde, su jaula o rincón de descanso sí debe tener algo suave fijo, como una cobija o heno."}
+];
+const pendientes=[
+ "Conseguir o armar el tapete de juego que se saca y se guarda",
+ "Revisar y cortar las uñas",
+ "Armar una caja para excavar",
+ "Hacerle un túnel o escondite de cartón",
+ "Revisar los talones de las patas traseras"
+];
+const historial=[
+ {f:"2026-12-05",t:"Se creó la libreta con los juegos, las opciones de tapete para la baldosa y el cuidado de las patas."},
+ {f:"2026-12-05",t:"Se agregó la lista de cosas por hacer y se redibujaron los conejitos."}
+];
+// ===============================================
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let tried={};try{tried=JSON.parse(localStorage.getItem("conejo-probado")||"{}")}catch(e){}
+const card=(x,k)=>`<div class="card" data-s="${esc((x.t+" "+x.g+" "+x.d+" "+(x.s||"")).toLowerCase())}"><span class="tag">${esc(x.g)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.s?`<p class="price">${esc(x.s)}</p>`:""}${k?`<label class="tried"><input type="checkbox" data-k="${esc(x.t)}" ${tried[x.t]?"checked":""}> Ya lo probamos</label>`:""}</div>`;
+document.getElementById("gJuegos").innerHTML=juegos.map(x=>card(x,1)).join("");
+document.getElementById("gTapete").innerHTML=tapetes.map(x=>card(x)).join("");
+document.getElementById("gPatas").innerHTML=patas.map(x=>card(x)).join("");
+const fmt=f=>{const[y,m,d]=f.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})};
+document.getElementById("todo").innerHTML=pendientes.map(t=>`<li><label><input type="checkbox" data-k="${esc("todo:"+t)}" ${tried["todo:"+t]?"checked":""}><span>${esc(t)}</span></label></li>`).join("");
+document.getElementById("log").innerHTML=historial.slice().reverse().map(h=>`<li><time>${esc(fmt(h.f))}</time>${esc(h.t)}</li>`).join("");
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;tried[k]=e.target.checked;try{localStorage.setItem("conejo-probado",JSON.stringify(tried))}catch(_){}});
+const q=document.getElementById("q");
+q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();
+ [["juegos","e1"],["tapete","e2"],["patas","e3"]].forEach(([id,em])=>{let n=0,tot=0;
+  document.querySelectorAll(`#${id} .card`).forEach(c=>{const txt=(c.dataset.s||c.textContent).toLowerCase();const ok=!v||txt.includes(v);c.style.display=ok?"":"none";tot++;if(ok)n++});
+  document.getElementById(em).style.display=v&&!n?"block":"none"})});
+
+// ====== conejitos que pasean ======
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const frases=["¡binky!","¿premio?","*olfatea*","♥","¡a jugar!","zzz…"];
+const mk=(el,x0,sp)=>({el,x:x0,dir:Math.random()<.5?1:-1,sp,state:"walk",t:0,y:0,rot:0,vy:0});
+const pets=[mk(document.getElementById("p1"),80,1.1),mk(document.getElementById("p2"),260,.9)];
+const talk=(p,txt)=>{const b=p.el.querySelector(".bub");b.textContent=txt;p.el.classList.add("talk");clearTimeout(p.tt);p.tt=setTimeout(()=>p.el.classList.remove("talk"),1600)};
+const binky=p=>{if(still){talk(p,"♥");return}if(p.y<0)return;p.vy=-9;p.spin=1;talk(p,"¡binky!")};
+pets.forEach(p=>{p.el.addEventListener("click",()=>binky(p));p.el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();binky(p)}})});
+const draw=p=>{p.el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.rot}deg)`;p.el.classList.toggle("flip",p.dir<0)};
+if(still){pets.forEach(p=>{p.x=p===pets[0]?16:96;p.dir=1;draw(p)})}
+else{
+ let last=performance.now();
+ const tick=now=>{const dt=Math.min(3,(now-last)/16.7);last=now;const W=innerWidth-p1w();
+  pets.forEach(p=>{
+   p.t-=dt;
+   if(p.t<=0){const r=Math.random();p.state=r<.55?"walk":r<.85?"sit":"hop";p.t=60+Math.random()*180;if(Math.random()<.3)p.dir*=-1;if(p.state==="sit"&&Math.random()<.35)talk(p,frases[Math.floor(Math.random()*frases.length)])}
+   if(p.state!=="sit"){p.x+=p.dir*p.sp*dt*(p.state==="hop"?1.8:1);
+    if(p.y>=0&&p.vy===0)p.vy=p.state==="hop"?-5:-2.6}
+   if(p.vy!==0||p.y<0){p.vy+=.45*dt;p.y+=p.vy*dt;if(p.spin)p.rot=Math.max(-30,Math.min(30,p.vy*-3*p.dir));if(p.y>=0){p.y=0;p.vy=0;p.rot=0;p.spin=0}}
+   if(p.x<0){p.x=0;p.dir=1}if(p.x>W){p.x=W;p.dir=-1}
+   draw(p)});
+  requestAnimationFrame(tick)};
+ const p1w=()=>pets[0].el.offsetWidth||84;
+ requestAnimationFrame(tick)}
+}
+</script>
+</body>
+</html>

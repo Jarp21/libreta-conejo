@@ -18,7 +18,7 @@
 --tile:light-dark(#eef1f4,#2c2a31);--tileg:light-dark(#d9dee5,#3b3843);--rug:light-dark(#e88ea5,#b85f78);--sky1:light-dark(#9fd3f2,#16223d);--sky2:light-dark(#e4f4fb,#33476b);--sun:light-dark(#ffcf5a,#f4efd2);--cloud:light-dark(#ffffff,#4a5b7c);--h1:light-dark(#a8d58a,#2e4a34);--h2:light-dark(#8cc56c,#2a4430);--g1:light-dark(#7dbd57,#2f5a2c);--g2:light-dark(#5fa443,#22441f);--gd:light-dark(#4d8f36,#1b3818);--ok:light-dark(#2f7a4f,#7fd1a0);--no:light-dark(#b23a3a,#ff9a9a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
 h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}h3{font-size:21px;margin-bottom:4px}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
@@ -58,13 +58,16 @@ ol.steps{margin:6px 0 0;padding-left:22px}ol.steps li{margin-bottom:4px}
 a{color:var(--pinkd)}
 footer{font-size:14px;color:var(--soft)}
 /* conejitos que pasean */
-.pet{position:fixed;bottom:6px;left:0;width:84px;height:84px;z-index:20;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+.lawn{position:fixed;left:0;right:0;bottom:0;height:62px;z-index:19;background:linear-gradient(var(--g1),var(--g2));box-shadow:0 -6px 14px rgba(0,0,0,.08);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.lawn::before{content:"";position:absolute;left:0;right:0;top:-15px;height:16px;background:var(--g1);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2216%22%20viewBox%3D%220%200%2060%2016%22%3E%3Cpath%20d%3D%22M0%2016V9q4-7%206-9q0%206%202%209q3-8%207-9q-2%206-1%209q4-5%208-6q-3%204-3%206q5-9%209-10q-1%206%200%2010q3-6%207-7q-2%204-2%207q4-7%208-8q-1%205%200%208q2-4%205-5q-1%203%200%205q2-3%204-3V16z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") repeat-x bottom/60px 16px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2260%22%20height%3D%2216%22%20viewBox%3D%220%200%2060%2016%22%3E%3Cpath%20d%3D%22M0%2016V9q4-7%206-9q0%206%202%209q3-8%207-9q-2%206-1%209q4-5%208-6q-3%204-3%206q5-9%209-10q-1%206%200%2010q3-6%207-7q-2%204-2%207q4-7%208-8q-1%205%200%208q2-4%205-5q-1%203%200%205q2-3%204-3V16z%22%20fill%3D%22%23000%22/%3E%3C/svg%3E") repeat-x bottom/60px 16px}
+.lawn::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 70%,rgba(255,255,255,.08) 0 2px,transparent 3px) 0 0/38px 22px}
+.pet{position:fixed;bottom:8px;left:0;width:84px;height:84px;z-index:20;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
 .pet::before{content:"";position:absolute;inset:-34px -30px -10px}.pet{touch-action:manipulation}.pet svg{width:100%;height:100%;overflow:visible;transition:transform .15s}
 
 .pet .bub{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
 .pet.talk .bub{opacity:1}
 @media(prefers-reduced-motion:reduce){.pet svg{transition:none}}
-@media(max-width:600px){.pet{width:54px;height:54px;opacity:.95}.pet .bub{bottom:56px}
+@media(max-width:600px){.pet{width:54px;height:54px;opacity:.95}.pet .bub{bottom:56px}.lawn{height:56px}
 .scene{aspect-ratio:680/250;min-height:0;margin-top:14px;border-radius:20px 20px 0 0}
 header.band{padding-top:24px}.top p{font-size:15px}
 nav .scroll{flex-wrap:nowrap;overflow-x:auto;padding:8px 16px;gap:6px;scrollbar-width:none}nav .scroll::-webkit-scrollbar{display:none}
@@ -200,7 +203,7 @@ nav a{padding:8px 14px;min-height:40px;font-size:15px}#q{flex:0 0 190px;min-heig
 </header>
 
 <nav><div class="scroll">
- <a href="#juegos">Juegos</a><a href="#tapete">Suelo y tapete</a><a href="#patas">Patas</a><a href="#pendientes">Por hacer</a><a href="#notas">Notas</a>
+ <a href="#juegos">Juegos</a><a href="#tapete">Suelo y tapete</a><a href="#patas">Patas</a><a href="#compania">Compañía</a><a href="#pendientes">Por hacer</a><a href="#notas">Notas</a>
  <input id="q" type="search" placeholder="Buscar en la libreta…" aria-label="Buscar en la libreta">
 </div></nav>
 
@@ -246,6 +249,14 @@ nav a{padding:8px 14px;min-height:40px;font-size:15px}#q{flex:0 0 190px;min-heig
  <p class="empty" id="e3">Nada coincide con la búsqueda en esta sección.</p>
 </div></section>
 
+<section id="compania" class="band"><div class="wrap">
+ <h2>Compañía y socialización</h2>
+ <p class="lead">Los conejos son animales muy sociales. En la naturaleza viven en grupo, se acicalan entre ellos y se cuidan. Para un conejo, estar solo mucho tiempo es una de las cosas que más le afectan.</p>
+ <div class="hi"><h3>Lo más importante</h3><p>Un conejo necesita <b>compañía todos los días</b>: la de otro conejo, la de ustedes, o mejor las dos. Si pasa muchas horas solo, puede aburrirse, deprimirse y enfermarse.</p></div>
+ <div class="grid" id="gCompania"></div>
+ <p class="empty" id="e4">Nada coincide con la búsqueda en esta sección.</p>
+</div></section>
+
 <section id="pendientes" class="band alt"><div class="wrap">
  <h2>Por hacer</h2>
  <p class="lead">Lo que vamos a hacerle o conseguirle al conejo. Marca lo que ya esté hecho.</p>
@@ -261,6 +272,7 @@ nav a{padding:8px 14px;min-height:40px;font-size:15px}#q{flex:0 0 190px;min-heig
 
 <footer class="band"><div class="wrap">Libreta personal. La información es orientativa: ante heridas, cojera o llagas en las patas, consulta a un veterinario de exóticos.</div></footer>
 
+<div class="lawn" aria-hidden="true"></div>
 <div class="pet" id="p1" role="button" tabindex="0" aria-label="Conejito negro: haz clic para que salte"><div class="bub"></div><svg viewBox="0 0 120 124"><use href="#bunB"/></svg></div>
 <div class="pet" id="p2" role="button" tabindex="0" aria-label="Conejito blanco: haz clic para que salte"><div class="bub"></div><svg viewBox="0 0 120 124"><use href="#bunW"/></svg></div>
 
@@ -289,19 +301,27 @@ const patas=[
  {t:"Peso sano",g:"Menos presión",d:"Un conejo con sobrepeso carga más en los talones y se lastima más fácil. Heno ilimitado y pocos premios ayudan."},
  {t:"Superficie suave para descansar",g:"Donde duerme",d:"Aunque el tapete de juego se guarde, su jaula o rincón de descanso sí debe tener algo suave fijo, como una cobija o heno."}
 ];
+const compania=[
+ {t:"Por qué es tan importante",g:"Son sociales",d:"Viven en grupos, duermen juntos y se limpian el uno al otro. La compañía les da seguridad: un conejo acompañado suele estar más tranquilo, juega más y come mejor."},
+ {t:"Señales de que se siente solo",g:"Ojo con esto",d:"Pasa mucho tiempo quieto o escondido, muerde o destruye cosas por aburrimiento, se arranca o se lame el pelo de más, busca atención todo el tiempo o, al revés, deja de interesarse por jugar."},
+ {t:"Si vive solo",g:"Tiempo con ustedes",d:"Puede estar bien si recibe mucha atención: varias horas al día fuera de su jaula, juego en el piso a su nivel, caricias en la frente y que esté en una zona de la casa donde haya gente."},
+ {t:"Si le buscan compañera",g:"Antes de juntarlos",d:"Los dos deben estar esterilizados, si no se pelean o tienen crías. Un macho recién castrado puede seguir siendo fértil varias semanas, así que hay que esperar. Lo que mejor funciona suele ser macho con hembra."},
+ {t:"Cómo presentarlos",g:"Con paciencia",d:"En un lugar neutral que no sea territorio de ninguno, en ratos cortos y siempre mirándolos. Que se persigan un poco o se monten es normal; si se muerden en serio, se separan y se intenta otro día. Puede tardar de días a semanas. Algunos refugios dejan hacer 'citas' para ver si se caen bien."},
+ {t:"Un cuy no sirve",g:"No mezclar",d:"Los cuyes (cobayos) tienen otra dieta y otro lenguaje. El conejo los puede lastimar con una patada y además pueden pasarse enfermedades."}
+];
 const pendientes=[
  {t:"Conseguir o armar el tapete de juego que se saca y se guarda",i:"Porque la baldosa es resbalosa y él se resbala al correr. Un tapete que se pone solo mientras juega le da agarre sin cambiar el piso de la casa el resto del día.",ir:"tapete"},
  {t:"Revisar y cortar las uñas",i:"Las uñas largas resbalan más en la baldosa y le pueden doblar los dedos. Se cortan cada 4 a 8 semanas, solo la punta, sin llegar a la vena.",ir:"patas"},
  {t:"Armar una caja para excavar",i:"Excavar es algo que los conejos hacen por instinto. Una caja con papel triturado o heno le da dónde hacerlo y evita que escarbe muebles o tapetes.",ir:"juegos"},
  {t:"Hacerle un túnel o escondite de cartón",i:"Los conejos son presas y se sienten seguros cuando tienen una \"madriguera\" donde esconderse. Una caja con dos huecos o un tubo de cartón sirve.",ir:"juegos"},
- {t:"Buscarle una compañera",i:"Los conejos son muy sociales: en la naturaleza viven en grupo y solos se pueden aburrir o deprimir. Antes de juntarlos, los dos deben estar esterilizados. Lo que mejor funciona suele ser macho con hembra, presentados de a poco en un lugar neutral (puede tardar días o semanas). Un cuy no sirve de compañero.",ir:"notas"},
+ {t:"Buscarle una compañera",i:"Los conejos son muy sociales: en la naturaleza viven en grupo y solos se pueden aburrir o deprimir. Antes de juntarlos, los dos deben estar esterilizados. Lo que mejor funciona suele ser macho con hembra, presentados de a poco en un lugar neutral (puede tardar días o semanas). Un cuy no sirve de compañero.",ir:"compania"},
  {t:"Revisar los talones de las patas traseras",i:"Los conejos no tienen almohadillas: apoyan los talones directo. En pisos duros pueden salirles llagas (se llama pododermatitis). Mira una vez al mes la parte de abajo de las patas traseras: si ves zonas sin pelo, rojas o con costra, llévalo al veterinario.",ir:"patas"}
 ];
 const historial=[
  {f:"2026-12-05",t:"Se creó la libreta con los juegos, las opciones de tapete para la baldosa y el cuidado de las patas."},
  {f:"2026-12-05",t:"Se agregó la lista de cosas por hacer y se redibujaron los conejitos."},
  {f:"2026-12-06",t:"Nueva escena de campo: pasto, finca al fondo, casita de madera y tazón de zanahorias. Botón de información (i) en cada cosa por hacer."},
- {f:"2026-12-06",t:"Los conejos son muy sociales. Viven en grupo y solos pueden aburrirse o deprimirse; no necesitan otro si pasan mucho tiempo con nosotros, pero una compañera ayuda. Para juntarlos: ambos esterilizados, mejor macho y hembra, presentación lenta en un lugar neutral. Un cuy no sirve de compañero. Se agregó \"Buscarle una compañera\" a Por hacer."}
+ {f:"2026-12-06",t:"Franja de pasto abajo para los conejitos que caminan, así tocarlos no marca tareas. Nueva sección Compañía y socialización: por qué es tan importante para ellos, señales de soledad y cómo presentarle una compañera. Los conejos son muy sociales. Viven en grupo y solos pueden aburrirse o deprimirse; no necesitan otro si pasan mucho tiempo con nosotros, pero una compañera ayuda. Para juntarlos: ambos esterilizados, mejor macho y hembra, presentación lenta en un lugar neutral. Un cuy no sirve de compañero. Se agregó \"Buscarle una compañera\" a Por hacer."}
 ];
 // ===============================================
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -310,6 +330,7 @@ const card=(x,k)=>`<div class="card" data-s="${esc((x.t+" "+x.g+" "+x.d+" "+(x.s
 document.getElementById("gJuegos").innerHTML=juegos.map(x=>card(x,1)).join("");
 document.getElementById("gTapete").innerHTML=tapetes.map(x=>card(x)).join("");
 document.getElementById("gPatas").innerHTML=patas.map(x=>card(x)).join("");
+document.getElementById("gCompania").innerHTML=compania.map(x=>card(x)).join("");
 const fmt=f=>{const[y,m,d]=f.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})};
 document.getElementById("todo").innerHTML=pendientes.map((x,n)=>`<li><div class="row"><label><input type="checkbox" data-k="${esc("todo:"+x.t)}" ${tried["todo:"+x.t]?"checked":""}><span>${esc(x.t)}</span></label><button class="ib" type="button" aria-expanded="false" aria-controls="why${n}" aria-label="Por qué: ${esc(x.t)}"><span>i</span></button></div><p class="why" id="why${n}">${esc(x.i)} <a href="#${esc(x.ir)}">Ver más</a></p></li>`).join("");
 document.getElementById("todo").addEventListener("click",e=>{const b=e.target.closest(".ib");if(!b)return;const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",on);document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on",on)});
@@ -317,7 +338,7 @@ document.getElementById("log").innerHTML=historial.slice().reverse().map(h=>`<li
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;tried[k]=e.target.checked;try{localStorage.setItem("conejo-probado",JSON.stringify(tried))}catch(_){}});
 const q=document.getElementById("q");
 q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();
- [["juegos","e1"],["tapete","e2"],["patas","e3"]].forEach(([id,em])=>{let n=0,tot=0;
+ [["juegos","e1"],["tapete","e2"],["patas","e3"],["compania","e4"]].forEach(([id,em])=>{let n=0,tot=0;
   document.querySelectorAll(`#${id} .card`).forEach(c=>{const txt=(c.dataset.s||c.textContent).toLowerCase();const ok=!v||txt.includes(v);c.style.display=ok?"":"none";tot++;if(ok)n++});
   document.getElementById(em).style.display=v&&!n?"block":"none"})});
 
@@ -331,7 +352,10 @@ const mk=(el,x0,sp)=>({el,x:x0,dir:Math.random()<.5?1:-1,sp,state:"walk",t:0,y:0
 const pets=[mk(document.getElementById("p1"),80,1.1),mk(document.getElementById("p2"),260,.9)];
 const talk=(p,txt)=>{const b=p.el.querySelector(".bub");b.textContent=txt;p.el.classList.add("talk");clearTimeout(p.tt);p.tt=setTimeout(()=>p.el.classList.remove("talk"),1600)};
 const binky=p=>{if(still){talk(p,"♥");return}if(p.spin)return;p.vy=-9;p.spin=1;talk(p,"¡binky!")};
-pets.forEach(p=>{p.el.addEventListener("pointerdown",e=>{e.preventDefault();binky(p)});p.el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();binky(p)}})});
+const near=(x,y)=>{let best=null,bd=1e9;pets.forEach(p=>{const r=p.el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,d=Math.hypot(x-cx,(y-cy)*.8);if(d<bd){bd=d;best=p}});return bd<Math.max(64,best.el.offsetWidth*1.1)?best:null};
+const poke=(x,y,e)=>{const onLawn=e&&e.target.closest&&e.target.closest(".pet,.lawn");if(onLawn)e.preventDefault();const p=near(x,y);if(!p)return;if(!onLawn&&y<innerHeight-90)return;binky(p)};
+document.addEventListener("pointerdown",e=>poke(e.clientX,e.clientY,e),true);
+pets.forEach(p=>{p.el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();binky(p)}})});
 const draw=p=>{p.el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.rot}deg)`;p.el.classList.toggle("flip",p.dir<0)};
 if(still){pets.forEach(p=>{p.x=p===pets[0]?16:96;p.dir=1;draw(p)})}
 else{

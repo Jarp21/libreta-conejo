@@ -50,7 +50,9 @@ ol.steps{margin:6px 0 0;padding-left:22px}ol.steps li{margin-bottom:4px}
 .yes b{color:var(--ok)}.no b{color:var(--no)}
 .price{white-space:nowrap;font-weight:700}
 .alt{background:var(--paper)}
-.todo{list-style:none;padding:0;margin:0;display:grid;gap:8px}.todo label{display:flex;gap:12px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 16px;cursor:pointer;min-height:44px}.todo input{width:22px;height:22px;flex:none;accent-color:var(--pinkd)}.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+.todo{list-style:none;padding:0;margin:0;display:grid;gap:8px}.todo li{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:4px 8px 4px 16px}.todo .row{display:flex;align-items:center;gap:8px}.todo label{display:flex;gap:12px;align-items:center;flex:1;cursor:pointer;min-height:44px;padding:6px 0}.todo input{width:22px;height:22px;flex:none;accent-color:var(--pinkd)}.todo input:checked+span{text-decoration:line-through;color:var(--soft)}
+.ib{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}.ib span{width:28px;height:28px;border-radius:50%;background:var(--hay);color:var(--ink);font:700 16px/28px "Baloo 2",serif;font-style:italic;text-align:center}.ib[aria-expanded=true] span{background:var(--pinkd);color:#fff}.ib:focus-visible{outline:3px solid var(--pinkd)}
+.why{display:none;margin:0 0 12px 34px;padding:10px 14px;border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px}.why.on{display:block}.why a{font-weight:700}
 .log{list-style:none;padding:0;margin:0}.log li{padding:10px 0;border-bottom:1px solid var(--line)}.log time{font-weight:700;white-space:nowrap;margin-right:10px}
 .empty{display:none;color:var(--soft);font-style:italic}
 a{color:var(--pinkd)}
@@ -247,15 +249,16 @@ const patas=[
  {t:"Superficie suave para descansar",g:"Donde duerme",d:"Aunque el tapete de juego se guarde, su jaula o rincón de descanso sí debe tener algo suave fijo, como una cobija o heno."}
 ];
 const pendientes=[
- "Conseguir o armar el tapete de juego que se saca y se guarda",
- "Revisar y cortar las uñas",
- "Armar una caja para excavar",
- "Hacerle un túnel o escondite de cartón",
- "Revisar los talones de las patas traseras"
+ {t:"Conseguir o armar el tapete de juego que se saca y se guarda",i:"Porque la baldosa es resbalosa y él se resbala al correr. Un tapete que se pone solo mientras juega le da agarre sin cambiar el piso de la casa el resto del día.",ir:"tapete"},
+ {t:"Revisar y cortar las uñas",i:"Las uñas largas resbalan más en la baldosa y le pueden doblar los dedos. Se cortan cada 4 a 8 semanas, solo la punta, sin llegar a la vena.",ir:"patas"},
+ {t:"Armar una caja para excavar",i:"Excavar es algo que los conejos hacen por instinto. Una caja con papel triturado o heno le da dónde hacerlo y evita que escarbe muebles o tapetes.",ir:"juegos"},
+ {t:"Hacerle un túnel o escondite de cartón",i:"Los conejos son presas y se sienten seguros cuando tienen una \"madriguera\" donde esconderse. Una caja con dos huecos o un tubo de cartón sirve.",ir:"juegos"},
+ {t:"Revisar los talones de las patas traseras",i:"Los conejos no tienen almohadillas: apoyan los talones directo. En pisos duros pueden salirles llagas (se llama pododermatitis). Mira una vez al mes la parte de abajo de las patas traseras: si ves zonas sin pelo, rojas o con costra, llévalo al veterinario.",ir:"patas"}
 ];
 const historial=[
  {f:"2026-12-05",t:"Se creó la libreta con los juegos, las opciones de tapete para la baldosa y el cuidado de las patas."},
- {f:"2026-12-05",t:"Se agregó la lista de cosas por hacer y se redibujaron los conejitos."}
+ {f:"2026-12-05",t:"Se agregó la lista de cosas por hacer y se redibujaron los conejitos."},
+ {f:"2026-12-06",t:"Conejos más grandes con casita de madera, y botón de información (i) en cada cosa por hacer."}
 ];
 // ===============================================
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -265,7 +268,8 @@ document.getElementById("gJuegos").innerHTML=juegos.map(x=>card(x,1)).join("");
 document.getElementById("gTapete").innerHTML=tapetes.map(x=>card(x)).join("");
 document.getElementById("gPatas").innerHTML=patas.map(x=>card(x)).join("");
 const fmt=f=>{const[y,m,d]=f.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})};
-document.getElementById("todo").innerHTML=pendientes.map(t=>`<li><label><input type="checkbox" data-k="${esc("todo:"+t)}" ${tried["todo:"+t]?"checked":""}><span>${esc(t)}</span></label></li>`).join("");
+document.getElementById("todo").innerHTML=pendientes.map((x,n)=>`<li><div class="row"><label><input type="checkbox" data-k="${esc("todo:"+x.t)}" ${tried["todo:"+x.t]?"checked":""}><span>${esc(x.t)}</span></label><button class="ib" type="button" aria-expanded="false" aria-controls="why${n}" aria-label="Por qué: ${esc(x.t)}"><span>i</span></button></div><p class="why" id="why${n}">${esc(x.i)} <a href="#${esc(x.ir)}">Ver más</a></p></li>`).join("");
+document.getElementById("todo").addEventListener("click",e=>{const b=e.target.closest(".ib");if(!b)return;const on=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",on);document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on",on)});
 document.getElementById("log").innerHTML=historial.slice().reverse().map(h=>`<li><time>${esc(fmt(h.f))}</time>${esc(h.t)}</li>`).join("");
 document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;tried[k]=e.target.checked;try{localStorage.setItem("conejo-probado",JSON.stringify(tried))}catch(_){}});
 const q=document.getElementById("q");

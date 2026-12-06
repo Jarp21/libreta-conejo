@@ -59,7 +59,7 @@ a{color:var(--pinkd)}
 footer{font-size:14px;color:var(--soft)}
 /* conejitos que pasean */
 .pet{position:fixed;bottom:6px;left:0;width:84px;height:84px;z-index:20;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
-.pet::before{content:"";position:absolute;inset:-22px -18px -8px}.pet{touch-action:manipulation}.pet svg{width:100%;height:100%;overflow:visible;transition:transform .15s}
+.pet::before{content:"";position:absolute;inset:-34px -30px -10px}.pet{touch-action:manipulation}.pet svg{width:100%;height:100%;overflow:visible;transition:transform .15s}
 
 .pet .bub{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
 .pet.talk .bub{opacity:1}
@@ -294,12 +294,14 @@ const pendientes=[
  {t:"Revisar y cortar las uñas",i:"Las uñas largas resbalan más en la baldosa y le pueden doblar los dedos. Se cortan cada 4 a 8 semanas, solo la punta, sin llegar a la vena.",ir:"patas"},
  {t:"Armar una caja para excavar",i:"Excavar es algo que los conejos hacen por instinto. Una caja con papel triturado o heno le da dónde hacerlo y evita que escarbe muebles o tapetes.",ir:"juegos"},
  {t:"Hacerle un túnel o escondite de cartón",i:"Los conejos son presas y se sienten seguros cuando tienen una \"madriguera\" donde esconderse. Una caja con dos huecos o un tubo de cartón sirve.",ir:"juegos"},
+ {t:"Buscarle una compañera",i:"Los conejos son muy sociales: en la naturaleza viven en grupo y solos se pueden aburrir o deprimir. Antes de juntarlos, los dos deben estar esterilizados. Lo que mejor funciona suele ser macho con hembra, presentados de a poco en un lugar neutral (puede tardar días o semanas). Un cuy no sirve de compañero.",ir:"notas"},
  {t:"Revisar los talones de las patas traseras",i:"Los conejos no tienen almohadillas: apoyan los talones directo. En pisos duros pueden salirles llagas (se llama pododermatitis). Mira una vez al mes la parte de abajo de las patas traseras: si ves zonas sin pelo, rojas o con costra, llévalo al veterinario.",ir:"patas"}
 ];
 const historial=[
  {f:"2026-12-05",t:"Se creó la libreta con los juegos, las opciones de tapete para la baldosa y el cuidado de las patas."},
  {f:"2026-12-05",t:"Se agregó la lista de cosas por hacer y se redibujaron los conejitos."},
- {f:"2026-12-06",t:"Nueva escena de campo: pasto, finca al fondo, casita de madera y tazón de zanahorias. Botón de información (i) en cada cosa por hacer."}
+ {f:"2026-12-06",t:"Nueva escena de campo: pasto, finca al fondo, casita de madera y tazón de zanahorias. Botón de información (i) en cada cosa por hacer."},
+ {f:"2026-12-06",t:"Los conejos son muy sociales. Viven en grupo y solos pueden aburrirse o deprimirse; no necesitan otro si pasan mucho tiempo con nosotros, pero una compañera ayuda. Para juntarlos: ambos esterilizados, mejor macho y hembra, presentación lenta en un lugar neutral. Un cuy no sirve de compañero. Se agregó \"Buscarle una compañera\" a Por hacer."}
 ];
 // ===============================================
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -328,7 +330,7 @@ const frases=["¡binky!","¿premio?","*olfatea*","♥","¡a jugar!","zzz…"];
 const mk=(el,x0,sp)=>({el,x:x0,dir:Math.random()<.5?1:-1,sp,state:"walk",t:0,y:0,rot:0,vy:0});
 const pets=[mk(document.getElementById("p1"),80,1.1),mk(document.getElementById("p2"),260,.9)];
 const talk=(p,txt)=>{const b=p.el.querySelector(".bub");b.textContent=txt;p.el.classList.add("talk");clearTimeout(p.tt);p.tt=setTimeout(()=>p.el.classList.remove("talk"),1600)};
-const binky=p=>{if(still){talk(p,"♥");return}if(p.y<0)return;p.vy=-9;p.spin=1;talk(p,"¡binky!")};
+const binky=p=>{if(still){talk(p,"♥");return}if(p.spin)return;p.vy=-9;p.spin=1;talk(p,"¡binky!")};
 pets.forEach(p=>{p.el.addEventListener("pointerdown",e=>{e.preventDefault();binky(p)});p.el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();binky(p)}})});
 const draw=p=>{p.el.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.rot}deg)`;p.el.classList.toggle("flip",p.dir<0)};
 if(still){pets.forEach(p=>{p.x=p===pets[0]?16:96;p.dir=1;draw(p)})}

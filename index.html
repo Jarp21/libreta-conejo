@@ -64,7 +64,12 @@ footer{font-size:14px;color:var(--soft)}
 .pet .bub{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
 .pet.talk .bub{opacity:1}
 @media(prefers-reduced-motion:reduce){.pet svg{transition:none}}
-@media(max-width:600px){.pet{width:64px;height:64px}.pet .bub{bottom:66px}.scene{aspect-ratio:16/8}}
+@media(max-width:600px){.pet{width:54px;height:54px;opacity:.95}.pet .bub{bottom:56px}
+.scene{aspect-ratio:680/250;min-height:0;margin-top:14px;border-radius:20px 20px 0 0}
+header.band{padding-top:24px}.top p{font-size:15px}
+nav .scroll{flex-wrap:nowrap;overflow-x:auto;padding:8px 16px;gap:6px;scrollbar-width:none}nav .scroll::-webkit-scrollbar{display:none}
+nav a{padding:8px 14px;min-height:40px;font-size:15px}#q{flex:0 0 190px;min-height:40px;padding:8px 14px}
+.band{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
@@ -314,6 +319,9 @@ q.addEventListener("input",()=>{const v=q.value.trim().toLowerCase();
   document.querySelectorAll(`#${id} .card`).forEach(c=>{const txt=(c.dataset.s||c.textContent).toLowerCase();const ok=!v||txt.includes(v);c.style.display=ok?"":"none";tot++;if(ok)n++});
   document.getElementById(em).style.display=v&&!n?"block":"none"})});
 
+// ====== escena: encuadre en celular ======
+const sv=document.querySelector(".scene svg"),mq=matchMedia("(max-width:600px)");
+const fit=()=>sv.setAttribute("viewBox",mq.matches?"64 40 680 250":"0 0 800 300");fit();mq.addEventListener("change",fit);
 // ====== conejitos que pasean ======
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const frases=["¡binky!","¿premio?","*olfatea*","♥","¡a jugar!","zzz…"];
